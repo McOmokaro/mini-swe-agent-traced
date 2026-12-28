@@ -1,0 +1,117 @@
+{
+  "suite": "REAL-MODEL H1-H5 matrix (Sentry project polymorph-technologies-l/sentry-mini)",
+  "generated_utc": "2026-12-23T14:27:51.139687+00:00",
+  "sentry_cli_verified": true,
+  "model_substitutions": {
+    "reason": "z-ai/glm-5.3 reached EOL on NVIDIA endpoint (HTTP 410, 2026-10-28); z-ai/glm-5.3-flash timed out (>420s/2 calls)",
+    "mapping": {
+      "H1": "glm-5.3 -> nemotron-3-ultra-550b",
+      "H2": "nemotron (as designed)",
+      "H3": "glm-flash -> nemotron-3.5-lightning-30b",
+      "H4": "glm -> nemotron-3-nano-omni-30b",
+      "H5": "nemotron (as designed)"
+    }
+  },
+  "sentry_side": {
+    "H1": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "conversation": "real_h1_v1",
+      "tokens": 12495,
+      "cost_usd": 0.004119
+    },
+    "H2": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "conversation": "real_h2_v1",
+      "tokens": 563,
+      "cost_usd": 0.000645
+    },
+    "H3": {
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "conversation": "real_h3_v1",
+      "tokens": 21395,
+      "cost_usd": 0.0,
+      "note": "cost not listed by Sentry registry"
+    },
+    "H4": {
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "conversation": "real_h4_v1",
+      "tokens": 1270713,
+      "cost_usd": 0.0,
+      "note": "cost not listed by Sentry registry"
+    },
+    "H5": {
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "conversation": "real_h5_v1",
+      "tokens": 42308,
+      "cost_usd": 0.013961,
+      "turns": 3
+    }
+  },
+  "local_audit": {
+    "H1": {
+      "spans_total": 15,
+      "chat_spans": 7,
+      "tool_spans": 6,
+      "invoke_spans": 2,
+      "broken_tool_calls_local": 0,
+      "invoke_statuses": [
+        "internal_error",
+        "ok"
+      ]
+    },
+    "H2": {
+      "spans_total": 2,
+      "chat_spans": 1,
+      "tool_spans": 0,
+      "invoke_spans": 1,
+      "broken_tool_calls_local": 0,
+      "invoke_statuses": [
+        "ok"
+      ]
+    },
+    "H3": {
+      "spans_total": 20,
+      "chat_spans": 10,
+      "tool_spans": 9,
+      "invoke_spans": 1,
+      "broken_tool_calls_local": 2,
+      "invoke_statuses": [
+        "internal_error"
+      ]
+    },
+    "H4": {
+      "spans_total": 233,
+      "chat_spans": 117,
+      "tool_spans": 114,
+      "invoke_spans": 2,
+      "broken_tool_calls_local": 2,
+      "invoke_statuses": [
+        "internal_error",
+        "ok"
+      ]
+    },
+    "H5": {
+      "spans_total": 39,
+      "chat_spans": 18,
+      "tool_spans": 17,
+      "invoke_spans": 4,
+      "broken_tool_calls_local": 0,
+      "invoke_statuses": [
+        "internal_error",
+        "ok",
+        "ok",
+        "ok"
+      ]
+    }
+  },
+  "fixes_applied_during_matrix": [
+    "context_window=128000 required for nvidia_nim models (ValueError on first agent step)",
+    "_LiveSpanProxy: lossless local audit in live mode (Sentry SDK spans lack folded attrs)",
+    "pre-exit sentry_sdk.flush; SIGPIPE-prone pipelines avoided after first pass"
+  ],
+  "provenance": [
+    "smoke_test.log",
+    "factory/stage4_fabrication/real_matrix_verification.txt",
+    "runs/real_h*.jsonl"
+  ]
+}
